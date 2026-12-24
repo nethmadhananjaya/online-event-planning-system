@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TheEventer | ${title}</title>
+<link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,700|Raleway:400,500,700,800" rel="stylesheet">
+<link href="Plugins/node_modules/bootstrap/dist/css/bootstrap.css" rel="stylesheet">
+<link href="assets/vendor/font-awesome/css/font-awesome.min.css" rel="stylesheet">
+<link href="assets/vendor/owl.carousel/assets/owl.carousel.min.css" rel="stylesheet">
+<link href="assets/vendor/venobox/venobox.css" rel="stylesheet">
+<link href="assets/vendor/aos/aos.css" rel="stylesheet">
+<link href="assets/css/style.css" rel="stylesheet">
+<link href="assets/css/app.css" rel="stylesheet">
+</head>
+<body class="${inner?'inner':''}">
+<header id="header"><div class="container">
+<div id="logo" class="pull-left"><a href="UserAppHome.jsp"><img src="assets/img/2.png" alt="TheEventer"></a></div>
+<nav id="nav-menu-container"><ul class="nav-menu">
+<li class="${title=='Home'?'menu-active':''}"><a href="UserAppHome.jsp">Home</a></li>
+<li class="${title=='About'?'menu-active':''}"><a href="about.jsp">About</a></li>
+<li class="${title=='Planners'?'menu-active':''}"><a href="planners.jsp">Planners</a></li>
+<li class="${title=='Schedule'?'menu-active':''}"><a href="schedule.jsp">Schedule</a></li>
+<li class="${title=='Venue'?'menu-active':''}"><a href="venue.jsp">Venue</a></li>
+<li class="${title=='Hotels'?'menu-active':''}"><a href="hotels.jsp">Hotels</a></li>
+<li class="${title=='Gallery'?'menu-active':''}"><a href="gallery.jsp">Gallery</a></li>
+<li class="${title=='Request'?'menu-active':''}"><a href="request.jsp">Request</a></li>
+<li class="${title=='Contact'?'menu-active':''}"><a href="contact.jsp">Contact</a></li>
+<li><a href="#" aria-label="Account"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4.400 0-9 2.200-9 5.500V22h18v-2.500c0-3.300-4.600-5.500-9-5.500z"/></svg></a><ul>
+<c:choose><c:when test="${empty sessionScope.email}"><li><a href="login.jsp">Login</a></li><li><a href="clientRegister.jsp">Sign Up</a></li></c:when>
+<c:otherwise><li><a href="profile">User profile</a></li><c:if test="${sessionScope.typeId != 1}"><li><a href="admin">Admin panel</a></li></c:if><li><a href="logout">Logout</a></li></c:otherwise></c:choose>
+</ul></li></ul></nav></div></header>
+<main id="main">
+<c:if test="${not empty param.msg}"><div class="alert alert-info text-center mb-0"><c:out value="${param.msg}"/></div></c:if>

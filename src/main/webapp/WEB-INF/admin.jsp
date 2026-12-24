@@ -1,0 +1,18 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<% request.setAttribute("title","Admin"); request.setAttribute("inner",true); %>
+<%@ include file="/WEB-INF/header.jspf" %>
+<div class="admin container-fluid px-4"><div class="hero"><h2>Admin Dashboard</h2>Welcome, <c:out value="${sessionScope.name}"/></div><div class="row"><div class="col-md-4 mb-3"><a class="stat s0" href="#requests"><b>${requests.size()}</b>Event requests</a></div><div class="col-md-4 mb-3"><a class="stat s1" href="#messages"><b>${messages.size()}</b>Messages</a></div><div class="col-md-4 mb-3"><a class="stat s2" href="#users"><b>${users.size()}</b>Users and staff</a></div></div><div class="panel" id="requests"><h4>Event requests</h4><div class="table-responsive"><table class="table table-sm table-hover table-striped"><tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Event</th><th>Date</th><th>Time</th><th>Description</th><th>Venue</th><th>Address</th><th>Capacity</th><th>Attendance</th><th>Facilities</th><th>Pay</th><th>Budget</th><th>Tickets</th><th></th></tr>
+<c:forEach var="r" items="${requests}"><tr><c:forEach var="v" items="${r}"><td><c:out value="${v}"/></td></c:forEach><td><form method="post" action="admin" onsubmit="return confirm('Delete?')"><input type="hidden" name="type" value="request"><input type="hidden" name="id" value="${r[0]}"><button class="btn btn-sm btn-danger">Delete</button></form></td></tr></c:forEach></table></div></div>
+<div class="panel" id="messages"><h4>Messages</h4><div class="table-responsive"><table class="table table-sm table-hover table-striped"><tr><th>ID</th><th>Name</th><th>Email</th><th>Subject</th><th>Message</th><th></th></tr>
+<c:forEach var="r" items="${messages}"><tr><c:forEach var="v" items="${r}"><td><c:out value="${v}"/></td></c:forEach><td><form method="post" action="admin" onsubmit="return confirm('Delete?')"><input type="hidden" name="type" value="message"><input type="hidden" name="id" value="${r[0]}"><button class="btn btn-sm btn-danger">Delete</button></form></td></tr></c:forEach></table></div></div>
+<div class="panel" id="users"><h4>Users and staff</h4><div class="table-responsive"><table class="table table-sm table-hover table-striped"><tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Role (0 admin / 1 customer / 2 manager / 3 planner)</th><th></th></tr>
+<c:forEach var="r" items="${users}"><tr><c:forEach var="v" items="${r}"><td><c:out value="${v}"/></td></c:forEach><td><form method="post" action="admin" onsubmit="return confirm('Delete?')"><input type="hidden" name="type" value="user"><input type="hidden" name="id" value="${r[0]}"><button class="btn btn-sm btn-danger">Delete</button></form></td></tr></c:forEach></table></div></div>
+<c:if test="${sessionScope.typeId == 0}"><div class="container"><div class="card-box "><h3 class="mb-3">Add staff</h3><form action="admin" method="post"><div class="form-row">
+<div class="form-group col-md-6"><label>Name</label><input class="form-control" type="text" name="name" required></div>
+<div class="form-group col-md-6"><label>Email</label><input class="form-control" type="email" name="email" required></div>
+<div class="form-group col-md-6"><label>Phone</label><input class="form-control" type="tel" name="phone" required></div>
+<div class="form-group col-md-6"><label>Password</label><input class="form-control" type="password" name="password" required></div>
+<div class="form-group col-12"><select class="form-control" name="role"><option value="2">Manager</option><option value="3">Planner</option></select></div>
+</div><button class="btn btn-block">Add</button></form></div></div></c:if></div>
+<%@ include file="/WEB-INF/footer.jspf" %>
