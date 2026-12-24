@@ -164,28 +164,3 @@ online-event-planning-system/
 ├── README.md
 └── .gitignore
 ```
-
-Your actual Eclipse project may use `src/main/java`, `src/main/webapp`, or another folder layout.
-
-## Demo video instructions
-
-Record a short walkthrough showing:
-
-1. The home page and navigation.
-2. User registration and login.
-3. The main event-planning features.
-4. The request submission process.
-5. The admin dashboard and relevant management features.
-6. The application running successfully.
-
-Save the recording as `media/demo-video.mp4`. Avoid recording passwords, private user information or database credentials.
-
-## Author
-
-**Your Name**
-
-GitHub: [https://github.com/<YOUR-GITHUB-USERNAME>](https://github.com/<YOUR-GITHUB-USERNAME>)
-
-## License
-
-No license has been specified. All rights are reserved by the project owner unless a license is added to this repository.
