@@ -2,15 +2,12 @@
 
 A web-based application for managing and organizing events. The system is developed as a Java web application using JSP, Servlets, HTML, CSS, JavaScript and MySQL.
 
-> **Project note:** Check the project configuration and source code before publishing. Update any version numbers, credentials, screenshots, feature descriptions or file names below if they differ from your actual project.
-
 ## Demo
 
 The project demonstration video is stored in the [`media`](media/) folder.
 
 **[▶ Watch the Online Event Planning System demo](media/demo-video.mp4)**
 
-To add or replace the video, place your recorded demonstration in the `media` folder and name it `demo-video.mp4`.
 
 ## Main technologies
 
